@@ -70,3 +70,18 @@ run `omarchy restart shell` once.
 Run `bash extras/nemo/install.sh` to make open Nemo windows follow Omarchy
 theme changes. The installer adds a GTK 3 theme based on Adwaita with the
 MapQuest colors scoped to Nemo windows and installs a theme-change hook.
+
+## MapQuest focus border
+
+The gold-to-copper focus border is included in `colors.toml` and in the
+legacy `hyprland.conf`. On current Omarchy, update the installed MapQuest
+theme from this repository and reapply it. To use the 3 px border width
+only with MapQuest, add [the Lua snippet](extras/focus-border/mapquest.lua)
+to `~/.config/hypr/looknfeel.lua`, then run `hyprctl reload` and
+`hyprctl configerrors`.
+
+## Optional Spotify Recorder icon color
+
+If you already have the Spotify Recorder widget installed, run
+`bash extras/spotify-recorder/install-idle-color.sh`. The idle icon follows
+the bar's foreground color and turns red while capturing.
