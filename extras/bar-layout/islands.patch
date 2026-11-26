@@ -1,0 +1,112 @@
+--- Bar.qml
++++ Bar.qml
+@@ -14,6 +14,13 @@
+ Item {
+   id: root
+ 
++  readonly property int islandScreenGap: Number.isInteger(barConfig.islandScreenGap)
++    ? Math.max(0, barConfig.islandScreenGap) : 8
++  readonly property int islandTopInset: position === "top"
++    ? Math.max(0, islandScreenGap - Math.floor(islandHeightInset / 2)) : 0
++  readonly property int islandPadding: Style.space(5)
++  readonly property int islandHeightInset: Style.space(4)
++
+   // The omarchy-shell host injects omarchyPath from OMARCHY_PATH.
+   property string omarchyPath: Quickshell.env("OMARCHY_PATH")
+   // Injected by the host shell so bar slots can resolve enabled widgets.
+@@ -713,7 +720,7 @@
+   }
+ 
+   readonly property bool vertical: position === "left" || position === "right"
+-  readonly property int barSize: vertical ? Style.bar.sizeVertical : Style.bar.sizeHorizontal
++  readonly property int barSize: vertical ? Style.bar.sizeVertical : Style.bar.sizeHorizontal + 6
+ 
+   // Display cutouts (a camera notch) the platform's own package describes in
+   // the fixed platform root, which no environment variable moves. Most machines
+@@ -763,7 +770,7 @@
+   // intentionally taller bar still wins.
+   function thicknessFor(screen) {
+     if (root.vertical || !screen) return root.barSize
+-    return Math.max(root.barSize, BarModel.notchFloor(root.displayCutouts, root.position, screen.name, screen.width, screen.height, screen.devicePixelRatio, root.panelModeFor(screen), Style.bar.notchHeight))
++    return root.islandTopInset + Math.max(root.barSize, BarModel.notchFloor(root.displayCutouts, root.position, screen.name, screen.width, screen.height, screen.devicePixelRatio, root.panelModeFor(screen), Style.bar.notchHeight))
+   }
+ 
+   // Each screen's bar thickness, by screen name: barSize, or more where a notch
+@@ -1835,11 +1842,12 @@
+ 
+       Rectangle {
+         anchors.fill: parent
+-        color: root.transparent ? "transparent" : (root.glassy ? root.glassBackground : root.background)
++        color: root.vertical && !root.transparent ? (root.glassy ? root.glassBackground : root.background) : "transparent"
+       }
+ 
+       Loader {
+         anchors.fill: parent
++        anchors.topMargin: root.islandTopInset
+         sourceComponent: root.vertical ? verticalBar : horizontalBar
+ 
+         // A child of the loader, not a sibling of the sections: an ancestor stays
+@@ -1946,11 +1954,15 @@
+           drawn: !barWindow.centerBesideRight
+         }
+ 
++        SectionBackground { first: leftModules; last: leftModules }
++        SectionBackground { first: rightModules; last: rightModules }
++
+         LeftModules {
++          id: leftModules
+           window: barWindow
+           pool: horizontalPool
+           anchors.left: parent.left
+-          anchors.leftMargin: Style.space(8)
++          anchors.leftMargin: root.islandScreenGap + root.islandPadding
+           anchors.verticalCenter: parent.verticalCenter
+         }
+ 
+@@ -1959,7 +1971,7 @@
+           pool: horizontalPool
+           id: rightModules
+           anchors.right: parent.right
+-          anchors.rightMargin: Style.space(8)
++          anchors.rightMargin: root.islandScreenGap + root.islandPadding
+           anchors.verticalCenter: parent.verticalCenter
+         }
+ 
+@@ -2265,6 +2277,23 @@
+     }
+   }
+ 
++  component SectionBackground: Rectangle {
++    required property Item first
++    required property Item last
++    readonly property real padding: root.islandPadding
++
++    z: -1
++    visible: !root.transparent && width > 2 * padding
++    x: first.x - padding
++    width: Math.max(0, last.x + last.width - first.x + 2 * padding)
++    height: Math.max(0, parent.height - root.islandHeightInset)
++    anchors.verticalCenter: parent.verticalCenter
++    radius: height / 2
++    border.width: 2
++    border.color: "#aa595959"
++    color: root.glassy ? root.glassBackground : root.background
++  }
++
+   component LeftModules: ModuleList {
+     keys: root.layoutWidgets.sections.left
+     region: "left"
+@@ -2333,6 +2362,13 @@
+       function onCenterSectionRevealHeldChanged() { sections.syncPeekEdge() }
+     }
+ 
++    SectionBackground {
++      first: beginList
++      last: endList
++      visible: sections.active && !root.vertical && !root.transparent
++        && beginList.width + centerBox.width + endList.width > 0
++    }
++
+     ModuleList {
+       id: beginList
+       keys: sections.active ? root.layoutWidgets.sections.centerBegin : []

@@ -1,0 +1,104 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk.css");
+
+@define-color mapquest_sand #ecd3a1;
+@define-color mapquest_paper #f3e2be;
+@define-color mapquest_shade #dfc28e;
+@define-color mapquest_ink #3c4747;
+@define-color mapquest_border #b79f70;
+
+.nemo-window,
+.nemo-window headerbar,
+.nemo-window menubar,
+.nemo-window toolbar,
+.nemo-window .toolbar,
+.nemo-window .primary-toolbar,
+.nemo-window notebook > header,
+.nemo-window statusbar {
+    background-color: @mapquest_sand;
+    background-image: none;
+    color: @mapquest_ink;
+}
+
+.nemo-window .sidebar,
+.nemo-window .sidebar .view {
+    background-color: @mapquest_shade;
+    color: @mapquest_ink;
+}
+
+.nemo-window .view,
+.nemo-window entry,
+.nemo-window treeview header button {
+    background-color: @mapquest_paper;
+    background-image: none;
+    color: @mapquest_ink;
+}
+
+.nemo-window entry,
+.nemo-window notebook > header {
+    border-color: @mapquest_border;
+}
+
+.nemo-window .path-bar button,
+.nemo-window .toolbar button,
+.nemo-window .primary-toolbar button.combo,
+.nemo-window .primary-toolbar toolitem:last-child button.toggle,
+.nemo-window statusbar button {
+    background-color: @mapquest_paper;
+    background-image: none;
+    border-color: @mapquest_border;
+    color: @mapquest_ink;
+    text-shadow: none;
+}
+
+.nemo-window .path-bar button:hover,
+.nemo-window .path-bar button:checked,
+.nemo-window .toolbar button:hover,
+.nemo-window .toolbar button:checked,
+.nemo-window toolbar button:hover,
+.nemo-window .primary-toolbar button:checked,
+.nemo-window .primary-toolbar toolitem:last-child button.toggle:checked,
+.nemo-window .primary-toolbar toolitem:last-child button.toggle:hover,
+.nemo-window statusbar button:hover,
+.nemo-window statusbar button:checked,
+.nemo-window notebook > header tab:checked {
+    background-color: @mapquest_shade;
+    background-image: none;
+    color: @mapquest_ink;
+}
+
+.nemo-window .view:selected,
+.nemo-window .sidebar .view:selected,
+.nemo-window entry selection {
+    background-color: @mapquest_ink;
+    color: @mapquest_paper;
+}
+
+.nemo-window entry:focus,
+.nemo-window button:focus,
+.nemo-window notebook > header tab:focus,
+.nemo-window .view:focus {
+    outline: 2px solid #d78a43;
+    outline-offset: -2px;
+}
+
+.nemo-window .toolbar scale trough {
+    background-color: @mapquest_shade;
+    background-image: none;
+    border-color: @mapquest_border;
+}
+
+.nemo-window .toolbar scale highlight {
+    background-color: @mapquest_border;
+    background-image: none;
+}
+
+.nemo-window .toolbar scale slider {
+    background-color: @mapquest_paper;
+    background-image: none;
+    border-color: @mapquest_border;
+}
+
+.nemo-window .toolbar scale slider:hover,
+.nemo-window .toolbar scale slider:active {
+    background-color: @mapquest_shade;
+}

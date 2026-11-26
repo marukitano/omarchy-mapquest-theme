@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "maru.islands-v3",
+  "name": "Bar mit Inseln",
+  "version": "1.3.0",
+  "author": "Omarchy",
+  "description": "Omarchy-Leiste mit getrennten Hintergründen für links, Mitte und rechts.",
+  "kinds": [
+    "bar"
+  ],
+  "entryPoints": {
+    "bar": "Bar.qml"
+  }
+}

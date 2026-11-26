@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+[[ ${1:-} == mapquest ]] || exit 0
+current="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current/theme.name"
+[[ -r $current && $(<"$current") == mapquest ]] || exit 0
+gsettings set org.gnome.desktop.interface gtk-theme 'MapQuest-Nemo'

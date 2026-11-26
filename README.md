@@ -44,3 +44,29 @@ https://github.com/HANCORE-linux
 
 
 https://github.com/RiO7MAKK3R
+
+## Optional Omarchy bar layout toggle
+
+On Omarchy with the Quickshell bar (tested with 4.0.0.alpha), run this from
+the theme repository on each machine:
+
+```sh
+python3 extras/bar-layout/install.py
+```
+
+The switch immediately to the right of the clock toggles between the
+standard Omarchy bar and the MapQuest islands. It works with any theme and
+keeps your selection when you change themes. The installer backs up
+`shell.json`, keeps your widgets and current bar selection, and disables the
+older MapQuest hook that automatically switched the bar.
+
+The islands are built by patching the installed Omarchy bar. If the patch
+fails on a different Omarchy version, the installer stops before making
+changes. If the running shell still displays an older copy of the widget,
+run `omarchy restart shell` once.
+
+## Optional live Nemo colors
+
+Run `bash extras/nemo/install.sh` to make open Nemo windows follow Omarchy
+theme changes. The installer adds a GTK 3 theme based on Adwaita with the
+MapQuest colors scoped to Nemo windows and installs a theme-change hook.

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "maru.bar-layout-toggle",
+  "name": "Bar Layout",
+  "version": "1.0.0",
+  "author": "Maru",
+  "description": "Switch between the Omarchy bar and islands",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {"displayName": "Bar Layout", "category": "System", "allowMultiple": false}
+}
