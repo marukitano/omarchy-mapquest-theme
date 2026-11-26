@@ -17,13 +17,18 @@ ISLANDS = "maru.islands-v3"
 def install(config_dir, stock_bar):
     config_file = config_dir / "shell.json"
     config = json.loads(config_file.read_text(encoding="utf-8"))
-    layout = config["bar"]["layout"]
+    bar = config["bar"]
+    layout = bar["layout"]
+    previous = next((entry for section in layout.values() for entry in section
+                     if isinstance(entry, dict) and entry.get("id") == TOGGLE), {})
+    islands = previous.get("islands", bar.get("id") == ISLANDS)
     for section in layout.values():
         section[:] = [
             entry for entry in section
             if (entry.get("id") if isinstance(entry, dict) else entry) != TOGGLE
         ]
-    layout.setdefault("centerEnd", []).insert(0, {"id": TOGGLE})
+    layout.setdefault("centerEnd", []).insert(0, {**previous, "id": TOGGLE, "islands": islands})
+    bar["id"] = ISLANDS
 
     with tempfile.TemporaryDirectory(prefix="mapquest-bar-") as directory:
         staged = Path(directory)

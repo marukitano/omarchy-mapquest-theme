@@ -55,8 +55,8 @@ python3 extras/bar-layout/install.py
 ```
 
 The switch immediately to the right of the clock toggles between the
-standard Omarchy bar and the MapQuest islands. It works with any theme and
-keeps your selection when you change themes. The installer backs up
+standard bar appearance and the MapQuest islands without reloading the
+bar. It works with any theme and keeps your selection when you change themes. The installer backs up
 `shell.json`, keeps your widgets and current bar selection, and disables the
 older MapQuest hook that automatically switched the bar.
 
@@ -69,7 +69,9 @@ run `omarchy restart shell` once.
 
 Run `bash extras/nemo/install.sh` to make open Nemo windows follow Omarchy
 theme changes. The installer adds a GTK 3 theme based on Adwaita with the
-MapQuest colors scoped to Nemo windows and installs a theme-change hook.
+MapQuest colors scoped to Nemo windows. A theme-change hook and a user
+service keep the styling active even if GTK is reset while MapQuest is selected.
+The service uses Python GObject (`python-gobject` on Arch).
 
 ## MapQuest focus border
 

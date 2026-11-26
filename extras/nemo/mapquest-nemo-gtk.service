@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep Nemo's MapQuest GTK styling active
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/libexec/mapquest-watch-gtk-theme.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
