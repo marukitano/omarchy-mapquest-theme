@@ -102,3 +102,46 @@
 .nemo-window .toolbar scale slider:active {
     background-color: @mapquest_shade;
 }
+
+/* Nemo adds the rubberband class to the icon view's style context.
+ * Keep the view's opaque paper color out of the selection rectangle. */
+.nemo-window .view.rubberband,
+.nemo-window .rubberband,
+.nemo-window rubberband {
+    background-color: alpha(@mapquest_ink, 0.18);
+    background-image: none;
+    border: 1px solid alpha(@mapquest_ink, 0.66);
+}
+
+.nemo-window:backdrop,
+.nemo-window headerbar:backdrop,
+.nemo-window menubar:backdrop,
+.nemo-window toolbar:backdrop,
+.nemo-window notebook > header:backdrop,
+.nemo-window statusbar:backdrop {
+    background-color: @mapquest_sand;
+    background-image: none;
+    color: @mapquest_ink;
+}
+
+.nemo-window headerbar button:backdrop,
+.nemo-window .path-bar button:backdrop,
+.nemo-window toolbar button:backdrop,
+.nemo-window .toolbar button:backdrop,
+.nemo-window notebook > header tab:backdrop,
+.nemo-window treeview header button:backdrop,
+.nemo-window entry:backdrop,
+.nemo-window statusbar button:backdrop {
+    background-color: @mapquest_paper;
+    background-image: none;
+    border-color: @mapquest_border;
+    color: @mapquest_ink;
+    text-shadow: none;
+}
+
+.nemo-window .path-bar button:checked:backdrop,
+.nemo-window .toolbar button:checked:backdrop,
+.nemo-window toolbar button:checked:backdrop,
+.nemo-window notebook > header tab:checked:backdrop {
+    background-color: @mapquest_shade;
+}
