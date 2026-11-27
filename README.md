@@ -9,41 +9,34 @@ A vintage color scheme inspired by paper maps and the golden era of cartography.
 🚗 The Journey Begins
 MapQuest is an IDE and editor theme that evokes the distinct, slightly worn aesthetic of the paper maps we used to rely on for every adventure. It’s a tribute to the era before GPS, where folding maps and tracing routes with a finger were essential to navigation.
 
-This theme transforms your digital workspace into a cozy, historical artifact, featuring a warm, tea-stained palette and clear, legible "ink" for a look that is both deeply nostalgic and exceptionally easy to read.
+This theme transforms your workspace with a warm, tea-stained palette and clear, legible ink.
 
 🎨 Design & Aesthetic
 The Palette: Sepia and Archive Ink
-The color palette is meticulously crafted to mimic the physical characteristics of a well-traveled paper map:
-
-Background (The Paper): Features deep, muted tones of sepia, antique parchment, and faint ochre. This provides a comfortable, low-contrast canvas that is easy on the eyes for extended coding sessions.
-
-Foreground (The Ink): Uses rich, dark colors—primarily deep mahogany and charcoal—for standard text, simulating archival ink used for cities and labels.
-
-Syntax (The Routes): Brighter, yet still subdued, colors are reserved for syntax highlighting. These hues, like faded jade, dusty azure, and muted rose, represent the hand-drawn details, highways, and marked routes on an old map. They pop just enough to aid readability without disrupting the overall vintage atmosphere.
+The color palette is crafted to mimic a well-traveled paper map, with antique parchment, ochre, deep mahogany, charcoal, and muted route colors.
 
 Key Features
-Low Contrast Comfort: Designed to minimize eye strain while maintaining excellent code readability.
+Low Contrast Comfort: Designed to minimize eye strain while maintaining readability.
 
-Historical Texture: The overall look evokes a feeling of warmth and history, making your environment feel less like a screen and more like a carefully maintained journal.
-
-Road-Trip Ready: A sophisticated and unique alternative to high-contrast dark or sterile light themes.
+Historical Texture: The overall look evokes warmth and history.
 
 <img width="1600" height="900" alt="screenshot-2025-11-11_10-12-11" src="https://github.com/user-attachments/assets/b691ab5f-e8c6-4632-af14-9acc46d69310" />
 
-
 <img width="1600" height="900" alt="screenshot-2025-11-11_10-10-40" src="https://github.com/user-attachments/assets/1147b65a-c081-4fc5-81dc-4558802b5cbc" />
 
+## Brave browser colors on another machine
 
-A huge thank you to the following:
+This repository sets Brave's browser chrome to the MapQuest sidebar shade. The two existing MapQuest colors are `#dfc28e` for the sidebar and `#ecd3a1` for the base surface. The browser theme color is stored as RGB in `chromium.theme` as `223,194,142`.
 
+On the other machine, clone or pull this repository, then from its root run:
 
-https://github.com/tahfizhabib
+```sh
+mkdir -p ~/.config/omarchy/themes/mapquest
+cp chromium.theme ~/.config/omarchy/themes/mapquest/chromium.theme
+omarchy-theme-set-browser-policy dfc28e
+```
 
-
-https://github.com/HANCORE-linux
-
-
-https://github.com/RiO7MAKK3R
+Restart Brave by opening `brave://restart`. If the Omarchy theme is reapplied later, the copied `chromium.theme` keeps the browser color consistent.
 
 ## Optional Omarchy bar layout toggle
 
