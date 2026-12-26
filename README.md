@@ -87,3 +87,18 @@ to `~/.config/hypr/looknfeel.lua`, then run `hyprctl reload` and
 If you already have the Spotify Recorder widget installed, run
 `bash extras/spotify-recorder/install-idle-color.sh`. The idle icon follows
 the bar's foreground color and turns red while capturing.
+
+
+## Brave browser colors on another machine
+
+This repository sets Brave's browser chrome to the MapQuest sidebar shade. The existing MapQuest colors are `#dfc28e` for the sidebar and `#ecd3a1` for the base surface. The browser theme color is stored as RGB in `chromium.theme` as `223,194,142`.
+
+On the other machine, clone or pull this repository, then run these commands from its root:
+
+```sh
+mkdir -p ~/.config/omarchy/themes/mapquest
+cp chromium.theme ~/.config/omarchy/themes/mapquest/chromium.theme
+omarchy-theme-set-browser-policy dfc28e
+```
+
+Restart Brave by opening `brave://restart`.
